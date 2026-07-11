@@ -1,9 +1,0 @@
-# Dependencias de Node.js (se descargan solas, no hay que subirlas)
-node_modules/
-
-# Archivos de configuración del sistema operativo
-.DS_Store
-
-# Archivos temporales de Docker
-docker-compose.override.yml
-*.log
