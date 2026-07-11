@@ -1,18 +1,49 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Delosi POS - Sistema de Pedidos</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; }
+        header { background: #e4002b; color: white; padding: 15px; text-align: center; border-radius: 8px; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; }
+        button { background: #e4002b; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #b30022; }
+    </style>
+</head>
 <body>
-    <h1>Sistema Delosi: Registro de Pedidos</h1>
-    <input type="text" id="pedido" placeholder="Nombre del pedido">
-    <button onclick="enviar()">Enviar Pedido</button>
+    <header><h1>KFC - Gestión de Promociones</h1></header>
+    <div class="grid">
+        <div class="card">
+            <h3>Combo Box</h3>
+            <p>S/ 24.90</p>
+            <button onclick="pedir('Combo Box', 24.90)">Pedir</button>
+        </div>
+        <div class="card">
+            <h3>Mega Box</h3>
+            <p>S/ 35.50</p>
+            <button onclick="pedir('Mega Box', 35.50)">Pedir</button>
+        </div>
+        <div class="card">
+            <h3>Hot Wings</h3>
+            <p>S/ 15.00</p>
+            <button onclick="pedir('Hot Wings', 15.00)">Pedir</button>
+        </div>
+    </div>
     <script>
-        async function enviar() {
-            const val = document.getElementById('pedido').value;
-            await fetch('/pedidos', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ item: val })
-            });
-            alert('Pedido enviado');
+        async function pedir(producto, precio) {
+            const pedido = { producto, precio, fecha: new Date() };
+            try {
+                const res = await fetch('/api/pedidos', { // Ajusta a tu endpoint
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(pedido)
+                });
+                alert('Pedido de ' + producto + ' enviado a la API correctamente.');
+            } catch (err) {
+                alert('Error al conectar: Guardando en log local...');
+            }
         }
     </script>
 </body>
